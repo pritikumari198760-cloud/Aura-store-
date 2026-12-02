@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA — Modern Lifestyle & Tech Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-stone-50 text-stone-900 antialiased selection:bg-stone-900 selection:text-white">
+
+  <!-- =========================================================
+       STORE CONFIGURATION (Yahan apna WhatsApp Number daalein)
+       Format: Country code + Number (bina + ya space ke)
+       Example India ke liye: 919876543210
+       ========================================================= -->
+  <script>
+    const STORE_CONFIG = {
+      storeName: "AURA",
+      whatsappNumber: "919876543210", // <-- Yahan apna WhatsApp number change karein
+      currencySymbol: "₹",
+      freeShippingThreshold: 2999,
+      shippingCost: 99
+    };
+  </script>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-4">
+        <!-- Brand -->
+        <a href="#" onclick="resetFilters()" class="flex items-center gap-2 shrink-0">
+          <div class="w-8 h-8 bg-stone-900 text-white rounded-lg flex items-center justify-center font-bold tracking-tighter text-lg">A</div>
+          <span class="font-bold text-xl tracking-tight">AURA</span>
+        </a>
+
+        <!-- Desktop Search -->
+        <div class="hidden md:flex flex-1 max-w-md mx-4">
+          <div class="relative w-full">
+            <input type="text" id="desktopSearch" oninput="handleSearch(this.value)" placeholder="Search watches, audio, home decor..."
+              class="w-full bg-stone-100 border border-transparent focus:border-stone-300 focus:bg-white rounded-full py-2 pl-10 pr-4 text-sm outline-none transition">
+            <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button onclick="toggleWishlistFilter()" id="wishlistNavBtn" class="relative p-2 text-stone-600 hover:text-stone-900 hover:bg-stone-100 rounded-full transition" title="Saved Items">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+            </svg>
+            <span id="wishlistBadge" class="hidden absolute top-1 right-1 w-2 h-2 bg-rose-500 rounded-full"></span>
+          </button>
+
+          <button onclick="toggleCart(true)" class="relative flex items-center gap-2 bg-stone-900 hover:bg-stone-800 text-white px-4 py-2 rounded-full text-sm font-medium transition shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+            </svg>
+            <span class="hidden sm:inline">Cart</span>
+            <span id="cartCount" class="bg-white text-stone-900 text-xs font-bold px-1.5 py-0.5 rounded-full">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Search -->
+      <div class="pb-3 md:hidden">
+        <div class="relative w-full">
+          <input type="text" id="mobileSearch" oninput="handleSearch(this.value)" placeholder="Search products..."
+            class="w-full bg-stone-100 rounded-full py-2 pl-9 pr-4 text-sm outline-none focus:bg-white focus:ring-1 focus:ring-stone-300">
+          <svg class="w-4 h-4 text-stone-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="bg-stone-900 text-white overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 grid md:grid-cols-2 gap-8 items-center">
+      <div class="space-y-5">
+        <span class="inline-block px-3 py-1 bg-stone-800 text-amber-300 text-xs font-semibold tracking-wider uppercase rounded-full">
+          New Season Collection
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight leading-tight">
+          Minimalist design for everyday living.
+        </h1>
+        <p class="text-stone-300 text-sm sm:text-base max-w-md leading-relaxed">
+          Curated audio gear, home essentials, and accessories crafted with precision. Order directly via WhatsApp with fast doorstep delivery.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="#catalog" class="bg-white text-stone-900 hover:bg-stone-100 px-6 py-3 rounded-full text-sm font-semibold transition">
+            Shop Collection
+          </a>
+          <button onclick="openProductModal(1)" class="border border-stone-700 hover:border-stone-500 text-white px-6 py-3 rounded-full text-sm font-medium transition">
+            Featured Audio →
+          </button>
+        </div>
+      </div>
+
+      <!-- Hero Featured Card -->
+      <div class="bg-stone-800/80 border border-stone-700/80 rounded-2xl p-6 flex items-center justify-between gap-6">
+        <div class="space-y-2">
+          <p class="text-xs uppercase tracking-wider text-stone-400">Bestseller</p>
+          <h3 class="text-xl font-semibold">Studio ANC Headphones</h3>
+          <p class="text-sm text-stone-300">40-hour battery • Spatial Audio</p>
+          <div class="pt-2 flex items-center gap-3">
+            <span class="text-lg font-bold text-amber-300">₹4,999</span>
+            <span class="text-sm text-stone-400 line-through">₹6,499</span>
+          </div>
+          <button onclick="addToCart(1)" class="mt-3 bg-amber-400 hover:bg-amber-300 text-stone-950 font-semibold text-xs px-4 py-2 rounded-full transition">
+            + Add to Cart
+          </button>
+        </div>
+        <div class="w-28 h-28 sm:w-36 sm:h-36 shrink-0 bg-stone-700/50 rounded-2xl flex items-center justify-center p-4">
+          <svg viewBox="0 0 100 100" class="w-full h-full text-amber-300">
+            <path d="M20 55 C20 30, 80 30, 80 55" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+            <rect x="12" y="50" width="16" height="28" rx="8" fill="currentColor"/>
+            <rect x="72" y="50" width="16" height="28" rx="8" fill="currentColor"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog Controls -->
+  <main id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-stone-200">
+      <!-- Category Pills -->
+      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
+        <!-- Injected by JS -->
+      </div>
+
+      <!-- Sort Dropdown -->
+      <div class="flex items-center gap-2 shrink-0">
+        <label for="sortSelect" class="text-xs text-stone-500 font-medium">Sort:</label>
+        <select id="sortSelect" onchange="handleSort(this.value)"
+          class="bg-white border border-stone-200 rounded-lg px-3 py-1.5 text-sm text-stone-700 outline-none focus:border-stone-400">
+          <option value="featured">Featured</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Active Filter Info -->
+    <div id="filterStatus" class="hidden items-center justify-between bg-stone-100 px-4 py-2.5 rounded-xl mt-6 text-sm">
+      <span id="filterStatusText" class="text-stone-700 font-medium"></span>
+      <button onclick="resetFilters()" class="text-stone-900 underline font-semibold text-xs">Clear all</button>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
+      <!-- Products injected by JS -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-16">
+      <p class="text-lg font-semibold text-stone-800">No matching products found</p>
+      <p class="text-sm text-stone-500 mt-1">Try resetting your search or category filter.</p>
+      <button onclick="resetFilters()" class="mt-4 bg-stone-900 text-white px-5 py-2 rounded-full text-sm font-medium">
+        Reset Filters
+      </button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-stone-200 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-stone-500">
+      <div class="flex items-center gap-2">
+        <div class="w-6 h-6 bg-stone-900 text-white rounded flex items-center justify-center font-bold text-xs">A</div>
+        <span class="font-semibold text-stone-900">AURA Store</span>
+      </div>
+      <p>Fast WhatsApp Ordering • Cash on Delivery & UPI Available</p>
+      <p>© 2026 AURA. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Product Quick-View Modal -->
+  <div id="productModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl animate-fadeIn">
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Slide-Out Cart & WhatsApp Checkout Drawer -->
+  <div id="cartDrawer" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex justify-end">
+    <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl">
+      <!-- Drawer Header -->
+      <div class="px-6 py-4 border-b border-stone-200 flex items-center justify-between">
+        <h2 id="drawerTitle" class="font-bold text-lg">Your Cart</h2>
+        <button onclick="toggleCart(false)" class="p-2 text-stone-500 hover:text-stone-900 rounded-full hover:bg-stone-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Free Shipping Progress -->
+      <div id="shippingBarContainer" class="bg-stone-100 px-6 py-3 border-b border-stone-200">
+        <p id="shippingText" class="text-xs font-medium text-stone-700 mb-1.5"></p>
+        <div class="w-full bg-stone-200 h-1.5 rounded-full overflow-hidden">
+          <div id="shippingProgress" class="bg-emerald-600 h-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Cart Items View -->
+      <div id="cartItemsView" class="flex-1 overflow-y-auto p-6 space-y-4">
+        <!-- Cart items injected by JS -->
+      </div>
+
+      <!-- WhatsApp Checkout Form View -->
+      <div id="checkoutFormView" class="hidden flex-1 overflow-y-auto p-6 space-y-4">
+        <button onclick="showCartView()" class="text-xs font-semibold text-stone-600 hover:text-stone-900 flex items-center gap-1">
+          ← Back to Cart
+        </button>
+        <h3 class="font-bold text-base text-stone-900">Delivery Details</h3>
+        <p class="text-xs text-stone-500">Fill your details below to send your order directly on WhatsApp.</p>
+
+        <div class="space-y-3 pt-1">
+          <div>
+            <label class="block text-xs font-medium text-stone-700 mb-1">Full Name *</label>
+            <input type="text" id="custName" placeholder="e.g. Rahul Sharma"
+              class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm outline-none focus:border-stone-900">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-stone-700 mb-1">Phone Number *</label>
+            <input type="tel" id="custPhone" placeholder="e.g. 9876543210"
+              class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm outline-none focus:border-stone-900">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-stone-700 mb-1">Complete Delivery Address *</label>
+            <textarea id="custAddress" rows="3" placeholder="House No, Street, Landmark, City, Pincode"
+              class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm outline-none focus:border-stone-900"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-stone-700 mb-1">Payment Preference</label>
+            <select id="custPayment" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm outline-none focus:border-stone-900 bg-white">
+              <option value="Cash on Delivery (COD)">Cash on Delivery (COD)</option>
+              <option value="UPI / Online Payment">UPI / Online Payment</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drawer Footer -->
+      <div id="drawerFooter" class="border-t border-stone-200 p-6 bg-stone-50 space-y-3">
+        <!-- Promo Code -->
+        <div id="promoSection" class="flex gap-2">
+          <input type="text" id="promoInput" placeholder="Promo code (try SAVE10)"
+            class="flex-1 bg-white border border-stone-200 rounded-lg px-3 py-2 text-xs uppercase outline-none focus:border-stone-400">
+          <button onclick="applyPromo()" class="bg-stone-200 hover:bg-stone-300 text-stone-800 font-semibold text-xs px-3 py-2 rounded-lg transition">
+            Apply
+          </button>
+        </div>
+        <p id="promoMessage" class="hidden text-xs font-medium"></p>
+
+        <!-- Totals -->
+        <div class="space-y-1 text-sm">
+          <div class="flex justify-between text-stone-600">
+            <span>Subtotal</span>
+            <span id="subtotalText">₹0</span>
+          </div>
+          <div id="discountRow" class="hidden flex justify-between text-emerald-600 font-medium">
+            <span>Discount (10%)</span>
+            <span id="discountText">-₹0</span>
+          </div>
+          <div class="flex justify-between text-stone-600">
+            <span>Shipping</span>
+            <span id="shippingCostText">₹0</span>
+          </div>
+          <div class="flex justify-between font-bold text-base text-stone-900 pt-2 border-t border-stone-200">
+            <span>Total</span>
+            <span id="totalText">₹0</span>
+          </div>
+        </div>
+
+        <!-- Primary Action Button -->
+        <button id="proceedCheckoutBtn" onclick="showCheckoutForm()"
+          class="w-full bg-stone-900 hover:bg-stone-800 text-white font-semibold py-3 rounded-xl text-sm transition">
+          Proceed to Order
+        </button>
+
+        <button id="whatsappOrderBtn" onclick="sendWhatsAppOrder()"
+          class="hidden w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-xl text-sm transition flex items-center justify-center gap-2 shadow-sm">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+          </svg>
+          Place Order on WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-stone-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
+    Added to cart
+  </div>
+
+  <script>
+    // Product Catalog Data (Aap yahan products ke naam, price aur details badal sakte hain)
+    const products = [
+      {
+        id: 1,
+        name: "Studio ANC Headphones",
+        category: "Electronics",
+        price: 4999,
+        oldPrice: 6499,
+        rating: 4.9,
+        reviews: 128,
+        badge: "Bestseller",
+        colors: ["Matte Black", "Silver", "Sand"],
+        desc: "Active noise cancelling wireless headphones with 40-hour battery life and memory foam ear cushions.",
+        icon: `<svg viewBox="0 0 100 100" class="w-24 h-24 text-stone-800"><path d="M22 55 C22 30, 78 30, 78 55" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><rect x="14" y="50" width="15" height="28" rx="7" fill="currentColor"/><rect x="71" y="50" width="15" height="28" rx="7" fill="currentColor"/></svg>`
+      },
+      {
+        id: 2,
+        name: "Chrono Minimal Watch",
+        category: "Accessories",
+        price: 3499,
+        oldPrice: 4299,
+        rating: 4.8,
+        reviews: 94,
+        badge: "New",
+        colors: ["Obsidian", "Tan Leather"],
+        desc: "Sapphire-coated glass, Japanese quartz movement, and water-resistant brushed steel casing.",
+        icon: `<svg viewBox="0 0 100 100" class="w-24 h-24 text-stone-800"><rect x="40" y="10" width="20" height="80" rx="4" fill="#d6d3d1"/><circle cx="50" cy="50" r="24" fill="white" stroke="currentColor" stroke-width="5"/><path d="M50 36 V50 L60 56" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: 3,
+        name: "Nordic Ceramic Desk Lamp",
+        category: "Home & Living",
+        price: 2199,
+        oldPrice: null,
+        rating: 4.7,
+        reviews: 62,
+        badge: null,
+        colors: ["Warm White", "Terracotta"],
+        desc: "Warm ambient LED desk lamp with touch dimmer and handcrafted matte ceramic base.",
+        icon: `<svg viewBox="0 0 100 100" class="w-24 h-24 text-stone-800"><path d="M28 48 L38 22 H62 L72 48 Z" fill="#fbbf24" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><rect x="47" y="48" width="6" height="26" fill="currentColor"/><ellipse cx="50" cy="76" rx="18" ry="6" fill="currentColor"/></svg>`
+      },
+      {
+        id: 4,
+        name: "Heavyweight Organic Tee",
+        category: "Apparel",
+        price: 1199,
+        oldPrice: 1599,
+        rating: 4.8,
+        reviews: 210,
+        badge: "25% Off",
+        colors: ["Charcoal", "Off-White", "Olive"],
+        desc: "240 GSM 100% combed organic cotton t-shirt with a relaxed boxy fit.",
+        icon: `<svg viewBox="0 0 100 100" class="w-24 h-24 text-stone-800"><path d="M32 22 L16 34 L24 46 L32 40 V78 H68 V40 L76 46 L84 34 L68 22 C62 28, 38 28, 32 22 Z" fill="currentColor"/></svg>`
+      },
+      {
+        id: 5,
+        name: "MagSafe Aluminium Stand",
+        category: "Electronics",
+        price: 1799,
+        oldPrice: null,
+        rating: 4.6,
+        reviews: 45,
+        badge: null,
+        colors: ["Space Grey", "Silver"],
+        desc: "Weighted CNC-machined aluminium magnetic de
